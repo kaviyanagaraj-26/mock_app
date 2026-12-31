@@ -1,15 +1,15 @@
-# apk/
+﻿# APK Install (Android)
 
-Release APKs are copied here after a build. Generated artifacts — do not edit by hand.
+## Direct APK download (installable)
+- https://github.com/kaviyanagaraj-26/mock_app/raw/main/APK/app.apk
+- https://raw.githubusercontent.com/kaviyanagaraj-26/mock_app/main/APK/app.apk
 
-```powershell
-cd ..\Source-Code
-flutter build apk --release
-Copy-Item ..\Source-Code\build\app\outputs\flutter-apk\app-release.apk .\<app_name>-1.0.0.apk
-```
+## Important
+- Do **NOT** use GitHub "Code > Download ZIP" for installing the app (ZIP is source code).
+- Download the .apk file above, then open it on your Android phone to install.
+- If blocked, enable "Install unknown apps" for your browser/files app.
 
-Install on a connected phone with `adb install -r <file>.apk`, or with
-`flutter install` from `Source-Code/`.
-
-Release builds currently use the Flutter debug signing config. Configure a production
-keystore before publishing to a store.
+## Build details
+- Package: com.chariva.app
+- Signed: release keystore (v2 APK signature verified)
+- Min SDK: 24

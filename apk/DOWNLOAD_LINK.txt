@@ -1,1 +1,7 @@
-﻿https://github.com/kaviyanagaraj-26/mock_app/raw/main/APK/chariva.apk
+﻿Direct installable APK (signed release):
+https://github.com/kaviyanagaraj-26/mock_app/raw/main/APK/app.apk
+
+Alternative:
+https://github.com/kaviyanagaraj-26/mock_app/raw/main/app_apk/app.apk
+
+Do NOT use 'Code > Download ZIP' (that downloads source). Use the raw APK link above.
