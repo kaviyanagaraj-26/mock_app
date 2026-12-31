@@ -29,3 +29,9 @@ build/
 *.log
 .env
 setup/keylogger/Windows/logs/
+
+# signing
+**/android/key.properties
+**/android/keystore/
+*.jks
+
