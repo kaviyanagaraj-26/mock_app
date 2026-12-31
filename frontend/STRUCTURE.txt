@@ -1,0 +1,1 @@
+﻿Frontend = Source-Code (Flutter/Dart). This folder kept for requested structure.
