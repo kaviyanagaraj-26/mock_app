@@ -1,6 +1,6 @@
 ﻿import "package:flutter/material.dart";
 import "../services/db_service.dart";
-import "app.dart";
+import "../app.dart";
 
 class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({super.key});
@@ -80,3 +80,4 @@ class _Feat extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(children: [Text(icon, style: const TextStyle(fontSize: 26)), const SizedBox(height: 4), Text(label, style: const TextStyle(color: Colors.white, fontSize: 12))]);
 }
+
