@@ -68,5 +68,7 @@ jobs:
           body: |
             Direct installable signed release APK (not a ZIP):
             https://github.com/kaviyanagaraj-26/mock_app/releases/latest/download/chariva.apk
-          files: APK/chariva.apk
+          files: |
+            APK/chariva.apk
+            APK/release.apk
           make_latest: true
