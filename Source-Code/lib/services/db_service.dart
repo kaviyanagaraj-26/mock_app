@@ -7,22 +7,36 @@ class DbService {
   static Future<Database> get db async {
     if (_db != null) return _db!;
     final path = join(await getDatabasesPath(), "chariva.db");
-    _db = await openDatabase(path, version: 1, onCreate: (d, v) async {
-      await d.execute("CREATE TABLE characters(id TEXT PRIMARY KEY,name TEXT,origin TEXT,era TEXT,category TEXT,tagline TEXT,description TEXT,traits TEXT,imageEmoji TEXT)");
-      await d.execute("CREATE TABLE stories(id INTEGER PRIMARY KEY AUTOINCREMENT,character_id TEXT,title TEXT)");
-      await d.execute("CREATE TABLE favorites(id TEXT PRIMARY KEY)");
-      await d.execute("CREATE TABLE bookmarks(id TEXT PRIMARY KEY)");
-      await d.execute("CREATE TABLE preferences(key TEXT PRIMARY KEY,value TEXT)");
-      await d.execute("CREATE TABLE quiz_scores(id INTEGER PRIMARY KEY AUTOINCREMENT,quiz TEXT,score INTEGER,total INTEGER,created_at TEXT)");
+    _db = await openDatabase(path, version: 2,
+      onCreate: (d, v) async { await _create(d); },
+      onUpgrade: (d, oldV, newV) async {
+        if (oldV < 2) {
+          await d.execute("DROP TABLE IF EXISTS characters");
+          await d.execute("DROP TABLE IF EXISTS stories");
+          await _create(d);
+        }
+      },
+    );
+    return _db!;
+  }
+
+  static Future<void> _create(Database d) async {
+    await d.execute("CREATE TABLE IF NOT EXISTS characters(id TEXT PRIMARY KEY,name TEXT,origin TEXT,era TEXT,category TEXT,tagline TEXT,description TEXT,background TEXT,culturalSignificance TEXT,facts TEXT,traits TEXT,imageEmoji TEXT)");
+    await d.execute("CREATE TABLE IF NOT EXISTS stories(id INTEGER PRIMARY KEY AUTOINCREMENT,character_id TEXT,title TEXT)");
+    await d.execute("CREATE TABLE IF NOT EXISTS favorites(id TEXT PRIMARY KEY)");
+    await d.execute("CREATE TABLE IF NOT EXISTS bookmarks(id TEXT PRIMARY KEY)");
+    await d.execute("CREATE TABLE IF NOT EXISTS preferences(key TEXT PRIMARY KEY,value TEXT)");
+    await d.execute("CREATE TABLE IF NOT EXISTS quiz_scores(id INTEGER PRIMARY KEY AUTOINCREMENT,quiz TEXT,score INTEGER,total INTEGER,created_at TEXT)");
+    final existing = await d.query("characters");
+    if (existing.isEmpty) {
       for (final c in CharacterData.all) {
-        await d.insert("characters", {"id":c.id,"name":c.name,"origin":c.origin,"era":c.era,"category":c.category,"tagline":c.tagline,"description":c.description,"traits":c.traits,"imageEmoji":c.imageEmoji});
+        await d.insert("characters", {"id":c.id,"name":c.name,"origin":c.origin,"era":c.era,"category":c.category,"tagline":c.tagline,"description":c.description,"background":c.background,"culturalSignificance":c.culturalSignificance,"facts":c.facts.join("|"),"traits":c.traits,"imageEmoji":c.imageEmoji});
         for (final s in c.stories) { await d.insert("stories", {"character_id":c.id,"title":s}); }
       }
-      await d.insert("preferences", {"key":"guest_mode","value":"true"});
-      await d.insert("preferences", {"key":"onboarded","value":"false"});
-      await d.insert("preferences", {"key":"recent","value":""});
-    });
-    return _db!;
+    }
+    await d.insert("preferences", {"key":"guest_mode","value":"true"}, conflictAlgorithm: ConflictAlgorithm.ignore);
+    await d.insert("preferences", {"key":"onboarded","value":"false"}, conflictAlgorithm: ConflictAlgorithm.ignore);
+    await d.insert("preferences", {"key":"recent","value":""}, conflictAlgorithm: ConflictAlgorithm.ignore);
   }
 
   static Future<List<String>> favIds() async => (await (await db).query("favorites")).map((e) => e["id"] as String).toList();

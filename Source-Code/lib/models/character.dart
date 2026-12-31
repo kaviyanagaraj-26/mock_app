@@ -6,6 +6,9 @@
   final String category;
   final String tagline;
   final String description;
+  final String background;
+  final String culturalSignificance;
+  final List<String> facts;
   final String traits;
   final String imageEmoji;
   final List<String> stories;
@@ -18,6 +21,9 @@
     required this.category,
     required this.tagline,
     required this.description,
+    required this.background,
+    required this.culturalSignificance,
+    required this.facts,
     required this.traits,
     required this.imageEmoji,
     required this.stories,
