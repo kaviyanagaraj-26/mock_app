@@ -1,4 +1,4 @@
-﻿import "package:flutter/material.dart";
+﻿import "package:flutter/material.dart"; // ignore: deprecated_member_use
 
 class AppTheme {
   static const seed = Color(0xFF8B3A1A);
@@ -21,3 +21,4 @@ class AppTheme {
         cardTheme: const CardThemeData(elevation: 0, margin: EdgeInsets.zero),
       );
 }
+
