@@ -57,8 +57,8 @@ Backend URL (production config): `https://chariva-api.example.com` (set via `--d
 - `STOP_APP.bat` - stop processes
 
 ## APK
-- Repo APK: `APK/chariva.apk`
-- Direct download (GitHub): https://github.com/kaviyanagaraj-26/mock_app/raw/main/APK/chariva.apk
+- Repo APK: `APK/app.apk` (also `APK/chariva.apk`, `app_apk/app.apk`)
+- Direct download (GitHub): https://github.com/kaviyanagaraj-26/mock_app/raw/main/APK/app.apk
 
 ## Screenshots
 See `assets/screenshots/` (add device screenshots after running).
@@ -68,3 +68,6 @@ See `assets/screenshots/` (add device screenshots after running).
 - APK works offline-first (SQLite). For hosted HTTPS backend build with: flutter build apk --release --dart-define=API_BASE=https://<your-https-domain>
 - C++ REST source: backend_cpp/chariva_api.cpp
 
+
+Direct raw APK (installable): https://raw.githubusercontent.com/kaviyanagaraj-26/mock_app/main/APK/app.apk
+(Do not use Code>Download ZIP for installing.)
