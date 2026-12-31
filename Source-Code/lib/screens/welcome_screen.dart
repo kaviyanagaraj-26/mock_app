@@ -20,7 +20,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> with SingleTickerProvider
   void dispose() { _ac.dispose(); super.dispose(); }
 
   Future<void> _check() async {
-    await DbService.db;
+    await DbService.init();
     final onboarded = await DbService.getPref("onboarded");
     if (mounted) {
       if (onboarded == "true") {
@@ -152,3 +152,4 @@ class _Feat extends StatelessWidget {
     );
   }
 }
+
