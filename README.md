@@ -62,3 +62,9 @@ Backend URL (production config): `https://chariva-api.example.com` (set via `--d
 
 ## Screenshots
 See `assets/screenshots/` (add device screenshots after running).
+
+## Backend URL (Production)
+- Default API base (configurable): https://chariva-api.example.com
+- APK works offline-first (SQLite). For hosted HTTPS backend build with: flutter build apk --release --dart-define=API_BASE=https://<your-https-domain>
+- C++ REST source: backend_cpp/chariva_api.cpp
+
