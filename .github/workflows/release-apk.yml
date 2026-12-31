@@ -55,7 +55,9 @@ jobs:
       - name: Verify signed APK
         run: |
           SIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
-          "$SIGNER" verify APK/chariva.apk
+          "$SIGNER" verify --print-certs APK/chariva.apk | grep "3e13383fe792f4f09ff6f9eb983a06dc3adc96f0dbf929fd2d027d3bc7216bc8"
+          ZIPALIGN=$(find "$ANDROID_HOME/build-tools" -name zipalign -type f | sort -V | tail -1)
+          "$ZIPALIGN" -c -P 16 -v 4 APK/chariva.apk >/dev/null
           ls -lh APK/chariva.apk
 
       - name: Publish direct APK to GitHub Release
