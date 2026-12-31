@@ -1,0 +1,14 @@
+﻿CHARIVA - Direct APK Download (Android)
+
+Installable signed release APK (.apk, NOT a ZIP):
+https://github.com/kaviyanagaraj-26/mock_app/raw/main/APK/chariva.apk
+
+Alternative raw link:
+https://raw.githubusercontent.com/kaviyanagaraj-26/mock_app/main/APK/chariva.apk
+
+How to install:
+1. Open the link above on your Android phone.
+2. Save/download chariva.apk (allow "Install unknown apps" if prompted).
+3. Tap chariva.apk to install, then open CHARIVA.
+
+Do NOT use GitHub "Code > Download ZIP" - that downloads source code, not the app.
