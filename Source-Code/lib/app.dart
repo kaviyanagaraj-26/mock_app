@@ -3,7 +3,7 @@ import "screens/home_screen.dart";
 import "screens/explore_screen.dart";
 import "screens/favorites_screen.dart";
 import "screens/quiz_screen.dart";
-import "screens/about_screen.dart";
+import "screens/profile_screen.dart";
 
 class CharivaApp extends StatefulWidget {
   const CharivaApp({super.key});
@@ -21,7 +21,7 @@ class _CharivaAppState extends State<CharivaApp> {
       const ExploreScreen(),
       const FavoritesScreen(),
       const QuizScreen(),
-      const AboutScreen(),
+      const ProfileScreen(),
     ];
     return Scaffold(
       body: IndexedStack(index: _index, children: pages),
@@ -31,9 +31,9 @@ class _CharivaAppState extends State<CharivaApp> {
         destinations: const [
           NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: "Home"),
           NavigationDestination(icon: Icon(Icons.explore_outlined), selectedIcon: Icon(Icons.explore), label: "Explore"),
-          NavigationDestination(icon: Icon(Icons.favorite_border), selectedIcon: Icon(Icons.favorite), label: "Favorites"),
+          NavigationDestination(icon: Icon(Icons.favorite_border), selectedIcon: Icon(Icons.favorite), label: "Saved"),
           NavigationDestination(icon: Icon(Icons.quiz_outlined), selectedIcon: Icon(Icons.quiz), label: "Quiz"),
-          NavigationDestination(icon: Icon(Icons.info_outline), selectedIcon: Icon(Icons.info), label: "About"),
+          NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: "Profile"),
         ],
       ),
     );
