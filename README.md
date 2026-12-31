@@ -1,4 +1,4 @@
-﻿# CHARIVA - Traditional Story Characters
+# CHARIVA - Traditional Story Characters
 
 Flutter (Dart) Android app for exploring traditional story characters from Indian mythology, folklore, epics, and world cultures.
 
@@ -58,7 +58,7 @@ Backend URL (production config): `https://chariva-api.example.com` (set via `--d
 
 ## APK
 - Repo APK: `APK/app.apk` (also `APK/chariva.apk`, `app_apk/app.apk`)
-- Direct download (GitHub): https://github.com/kaviyanagaraj-26/mock_app/raw/main/APK/app.apk
+- Direct download (GitHub): https://github.com/kaviyanagaraj-26/mock_app/raw/main/apk/app.apk
 
 ## Screenshots
 See `assets/screenshots/` (add device screenshots after running).
@@ -69,5 +69,5 @@ See `assets/screenshots/` (add device screenshots after running).
 - C++ REST source: backend_cpp/chariva_api.cpp
 
 
-Direct raw APK (installable): https://raw.githubusercontent.com/kaviyanagaraj-26/mock_app/main/APK/app.apk
+Direct raw APK (installable): https://raw.githubusercontent.com/kaviyanagaraj-26/mock_app/main/apk/app.apk
 (Do not use Code>Download ZIP for installing.)

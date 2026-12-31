@@ -1,5 +1,5 @@
-﻿Direct installable APK (signed release):
-https://github.com/kaviyanagaraj-26/mock_app/raw/main/APK/app.apk
+Direct installable APK (signed release):
+https://github.com/kaviyanagaraj-26/mock_app/raw/main/apk/app.apk
 
 Alternative:
 https://github.com/kaviyanagaraj-26/mock_app/raw/main/app_apk/app.apk

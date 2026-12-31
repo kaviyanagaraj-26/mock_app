@@ -1,9 +1,9 @@
-﻿CHARIVA APK
+CHARIVA APK
 ===========
 After build completes, chariva.apk will be placed here.
 
 Download (once pushed):
-https://github.com/kaviyanagaraj-26/mock_app/raw/main/APK/chariva.apk
+https://github.com/kaviyanagaraj-26/mock_app/raw/main/apk/chariva.apk
 
 Build command:
 cd Source-Code

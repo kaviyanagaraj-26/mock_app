@@ -1,8 +1,8 @@
-﻿# APK Install (Android)
+# APK Install (Android)
 
 ## Direct APK download (installable)
-- https://github.com/kaviyanagaraj-26/mock_app/raw/main/APK/app.apk
-- https://raw.githubusercontent.com/kaviyanagaraj-26/mock_app/main/APK/app.apk
+- https://github.com/kaviyanagaraj-26/mock_app/raw/main/apk/app.apk
+- https://raw.githubusercontent.com/kaviyanagaraj-26/mock_app/main/apk/app.apk
 
 ## Important
 - Do **NOT** use GitHub "Code > Download ZIP" for installing the app (ZIP is source code).
