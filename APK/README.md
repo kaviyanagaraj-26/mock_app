@@ -15,3 +15,5 @@
 - Package: com.chariva.app
 - Signed: release keystore (APK Signature Scheme v2 verified)
 - Min SDK: 24
+
+GitHub Actions release (auto-built, direct .apk): https://github.com/kaviyanagaraj-26/mock_app/releases/latest/download/chariva.apk

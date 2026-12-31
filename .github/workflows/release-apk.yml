@@ -1,0 +1,70 @@
+name: Build and Release APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+
+      - name: Prepare release signing
+        working-directory: Source-Code/android
+        env:
+          KEYSTORE_B64: ${{ secrets.CHARIVA_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.CHARIVA_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.CHARIVA_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.CHARIVA_KEY_ALIAS }}
+        run: |
+          mkdir -p keystore
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$STORE_PASSWORD" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > keystore/chariva-release.jks
+            printf "storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\nstoreFile=../keystore/chariva-release.jks\n" "$STORE_PASSWORD" "${KEY_PASSWORD:-$STORE_PASSWORD}" "${KEY_ALIAS:-chariva}" > key.properties
+          else
+            keytool -genkeypair -v -keystore keystore/chariva-release.jks -storetype JKS \
+              -keyalg RSA -keysize 2048 -validity 10000 -alias chariva \
+              -storepass chariva123 -keypass chariva123 \
+              -dname "CN=CHARIVA, OU=App, O=CHARIVA, L=Chennai, S=TN, C=IN" >/dev/null 2>&1
+            printf "storePassword=chariva123\nkeyPassword=chariva123\nkeyAlias=chariva\nstoreFile=../keystore/chariva-release.jks\n" > key.properties
+          fi
+
+      - name: Build release APK
+        working-directory: Source-Code
+        run: flutter build apk --release
+
+      - name: Copy to APK/chariva.apk
+        run: cp Source-Code/build/app/outputs/flutter-apk/app-release.apk APK/chariva.apk
+
+      - name: Verify signed APK
+        run: |
+          SIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
+          "$SIGNER" verify APK/chariva.apk
+          ls -lh APK/chariva.apk
+
+      - name: Publish direct APK to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-apk
+          name: CHARIVA Android APK
+          body: |
+            Direct installable signed release APK (not a ZIP):
+            https://github.com/kaviyanagaraj-26/mock_app/releases/latest/download/chariva.apk
+          files: APK/chariva.apk
+          make_latest: true

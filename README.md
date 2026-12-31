@@ -71,3 +71,5 @@ See `assets/screenshots/` (add device screenshots after running).
 
 Direct raw APK (installable): https://raw.githubusercontent.com/kaviyanagaraj-26/mock_app/main/APK/chariva.apk
 (Do not use Code>Download ZIP for installing.)
+
+GitHub Actions release (auto-built, direct .apk): https://github.com/kaviyanagaraj-26/mock_app/releases/latest/download/chariva.apk
